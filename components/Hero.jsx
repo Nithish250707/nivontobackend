@@ -20,6 +20,12 @@ export default function Hero() {
     setPlaceholder(placeholders[Math.floor(Math.random() * placeholders.length)]);
   }, []);
 
+  function handleSubmit(e) {
+    e.preventDefault();
+    if (!value.trim()) return;
+    window.location.href = `/agent?desc=${encodeURIComponent(value.trim())}`;
+  }
+
   return (
     <section className="relative overflow-hidden pt-28 sm:pt-32 md:pt-36">
       <AnimatedBackground />
@@ -32,17 +38,19 @@ export default function Hero() {
           className="mx-auto max-w-4xl pt-12 text-center sm:pt-20"
         >
           <motion.div variants={fadeUp} className="mb-8 inline-flex">
-            <span className="group inline-flex items-center gap-2 rounded-full border border-line bg-surface/60 px-3.5 py-1.5 text-[12px] font-medium text-muted backdrop-blur transition-colors duration-200 hover:border-line-hi hover:text-fg">
-              <span className="relative flex h-1.5 w-1.5">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
-                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
-              </span>
-              Now in private beta
-              <span className="text-dim">·</span>
-              <span className="text-fg">YC W26</span>
-              <span className="text-dim">·</span>
-              <span className="text-fg">v2.0</span>
-            </span>
+            <div className="group relative inline-flex cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5 text-[13px] font-medium transition-all hover:bg-accent/20 hover:border-accent/50 shadow-[0_0_15px_rgba(0,229,153,0.15)] hover:shadow-[0_0_25px_rgba(0,229,153,0.3)]">
+              <div className="absolute inset-0 -translate-x-full animate-scan bg-gradient-to-r from-transparent via-accent/30 to-transparent" />
+              <div className="relative flex items-center gap-2">
+                <span className="relative flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
+                </span>
+                <span className="text-white">Live</span>
+                <span className="text-accent/50">·</span>
+                <span className="text-accent-50">Stop chatting with AI. Start deploying it.</span>
+                <ArrowRight className="ml-0.5 text-accent transition-transform group-hover:translate-x-0.5" />
+              </div>
+            </div>
           </motion.div>
 
           <motion.h1
@@ -67,14 +75,14 @@ export default function Hero() {
 
           <motion.form
             variants={fadeUp}
-            onSubmit={(e) => e.preventDefault()}
+            onSubmit={handleSubmit}
             className="group relative mx-auto mt-10 flex max-w-2xl items-center gap-1 rounded-xl border border-line bg-surface/80 p-1.5 backdrop-blur transition-colors duration-300 focus-within:border-line-hi"
           >
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-bg">
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                 <path
                   d="M8 1.5L4 9h3.5L6 14.5l5-7H7.5L8 1.5z"
-                  fill="#17a34a"
+                  fill="var(--color-accent)"
                 />
               </svg>
             </div>
@@ -211,8 +219,8 @@ function CheckPulse({ delay }) {
       fill="none"
       className="shrink-0"
     >
-      <circle cx="7" cy="7" r="6.2" stroke="#10b981" strokeOpacity="0.3" />
-      <path d="M3.5 7L6 9.5L10.5 4.5" stroke="#10b981" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="7" cy="7" r="6.2" stroke="var(--color-accent)" strokeOpacity="0.3" />
+      <path d="M3.5 7L6 9.5L10.5 4.5" stroke="var(--color-accent)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
     </motion.svg>
   );
 }

@@ -5,7 +5,7 @@ import { chatRequestSchema, chatResponseSchema } from '@/lib/schemas'
 
 export async function POST(request) {
   try {
-    const { message, agentName, agentType, userAnswers, history } = await parseJsonBody(
+    const { message, agentName, agentType, userAnswers, agentData, history } = await parseJsonBody(
       request,
       chatRequestSchema,
     )
@@ -13,7 +13,7 @@ export async function POST(request) {
     const messages = [
       {
         role: 'system',
-        content: buildChatSystemPrompt({ agentName, agentType, userAnswers }),
+        content: buildChatSystemPrompt({ agentName, agentType, userAnswers, agentData }),
       },
       ...history,
       { role: 'user', content: message },

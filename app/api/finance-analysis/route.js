@@ -1,7 +1,7 @@
 import { parseJsonBody, jsonResponse, errorResponse } from '@/lib/http'
 import { normalizePercentages } from '@/lib/maths'
 import { openaiJson } from '@/lib/openai'
-import { buildFinanceAnalysisPrompt } from '@/lib/prompts'
+import { FINANCE_SYSTEM_PROMPT, buildFinanceUserPrompt } from '@/lib/prompts'
 import { financeAnalysisRequestSchema, financeAnalysisResponseSchema } from '@/lib/schemas'
 
 export async function POST(request) {
@@ -9,7 +9,10 @@ export async function POST(request) {
     const { answers } = await parseJsonBody(request, financeAnalysisRequestSchema)
 
     const result = await openaiJson({
-      messages: [{ role: 'user', content: buildFinanceAnalysisPrompt(answers) }],
+      messages: [
+        { role: 'system', content: FINANCE_SYSTEM_PROMPT },
+        { role: 'user', content: buildFinanceUserPrompt(answers) },
+      ],
       temperature: 0.3,
       retries: 1,
     })

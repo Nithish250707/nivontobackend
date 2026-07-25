@@ -7,7 +7,6 @@ const links = [
   { href: "#how", label: "How it works" },
   { href: "#agents", label: "Agents" },
   { href: "#features", label: "Features" },
-  { href: "#pricing", label: "Pricing" },
   { href: "#faq", label: "FAQ" },
 ];
 
@@ -43,9 +42,6 @@ export default function Nav() {
             <a href="#" className="flex items-center gap-2 text-fg">
               <Logo />
               <span className="text-[15px] font-semibold tracking-tight">Nivonto</span>
-              <span className="ml-1 hidden rounded-full border border-line px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wider text-muted sm:inline-block">
-                v2
-              </span>
             </a>
 
             <nav className="hidden items-center gap-1 md:flex">
@@ -145,7 +141,7 @@ export function Logo({ className = "" }) {
         <rect x="0.5" y="0.5" width="27" height="27" rx="7.5" stroke="currentColor" strokeOpacity="0.2" />
         <path
           d="M16.5 6L9 15.5H14L11.5 22L19 12.5H14L16.5 6Z"
-          fill="#17a34a"
+          fill="var(--color-accent)"
         />
       </svg>
     </span>
